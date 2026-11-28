@@ -569,29 +569,6 @@
   .btn:hover { background: rgba(122, 28, 36, 0.06); }
   .save-all { margin-top: 18px; }
 
-  /* Share */
-  .share {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 16px clamp(32px, 6vw, 64px);
-  }
-  .card { padding: 26px 22px; background: var(--paper); box-shadow: 0 18px 40px rgba(60, 40, 30, 0.12); container-type: inline-size; }
-  .status { min-height: 1.4em; margin: 10px 0 0; color: var(--crimson); font-style: italic; }
-  details { margin-top: 14px; }
-  summary { cursor: pointer; color: var(--crimson); }
-  pre {
-    margin: 10px 0 0;
-    padding: 12px;
-    max-height: 280px;
-    overflow: auto;
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: var(--paper-2);
-    font-family: var(--serif);
-    font-size: 1rem;
-  }
-  .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-
   footer { padding: 30px 16px 40px; text-align: center; background: var(--paper); }
   footer .script { margin: 0; font-size: 2.6rem; }
   footer p { margin: 4px 0 0; }
@@ -702,7 +679,6 @@
         <li><a href="#spreads">Spreads</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#calendar">Calendar</a></li>
-        <li><a href="#share">Share</a></li>
       </ul>
     </nav>
   </header>
@@ -723,7 +699,6 @@
           <li><a href="#spreads">Spreads</a></li>
           <li><a href="#events">Events</a></li>
           <li><a href="#calendar">Calendar</a></li>
-          <li><a href="#share">Share</a></li>
         </ul>
       </div>
     </section>
@@ -875,23 +850,6 @@
         <button class="btn" type="button" id="prev">Previous</button>
         <p class="pager" id="pager" aria-live="polite"></p>
         <button class="btn" type="button" id="next">Next</button>
-      </div>
-    </section>
-
-    <section class="share" id="share" aria-label="Share the invitation">
-      <div class="card">
-        <p class="kicker">Share the invitation</p>
-        <h2 class="display-md">Pass it on</h2>
-        <p class="small">The message is in English and Telugu, with every ceremony and the link to this issue.</p>
-        <div class="share-buttons">
-          <a class="btn-solid" id="share-wa" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
-          <button class="btn" type="button" id="copy-invite">Copy invite</button>
-        </div>
-        <p class="status" id="share-status" role="status"></p>
-        <details>
-          <summary>Preview the message</summary>
-          <pre id="invite-preview"></pre>
-        </details>
       </div>
     </section>
   </main>
@@ -1125,51 +1083,6 @@
     askCopy.textContent = "Haldi, Sangeeth, Pelli Koduku, the Muhurtham, and Vratham will be added in India time, each with a reminder. Would you like to add them?";
     askBox.hidden = false;
     document.getElementById("ask-yes").focus();
-  });
-
-  /* Invite message, English and Telugu */
-  var invite = [
-    "You are invited to the wedding of Sailendra & Sahitya — Hyderabad, December 2026.",
-    "",
-    "• Haldi — Sun 6 Dec, 9:00 AM — K Town Resort",
-    "• Sangeeth — Sun 6 Dec, 6:00 PM — Great Escape",
-    "• Pelli Koduku — Sat 12 Dec, 8:00 AM — SVRS Brundavanam, Saroornagar",
-    "• Muhurtham — Sun 13 Dec, 8:37 PM — VMR Convention",
-    "• Vratham — Mon 14 Dec, 9:00 AM — SVRS Brundavanam, Saroornagar",
-    "All times are India time (IST).",
-    "",
-    "శైలేంద్ర & సాహిత్య వివాహ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.",
-    "",
-    "• హల్దీ — ఆదివారం, 6 డిసెంబర్, 9:00 AM — K Town Resort",
-    "• సంగీత్ — ఆదివారం, 6 డిసెంబర్, 6:00 PM — Great Escape",
-    "• పెళ్లి కొడుకు — శనివారం, 12 డిసెంబర్, 8:00 AM — SVRS బృందావనం, సరూర్‌నగర్",
-    "• ముహూర్తం — ఆదివారం, 13 డిసెంబర్, 8:37 PM — VMR Convention",
-    "• వ్రతం — సోమవారం, 14 డిసెంబర్, 9:00 AM — SVRS బృందావనం, సరూర్‌నగర్",
-    "",
-    "Open the invitation and add the dates: " + LINK,
-    "— Guruguri family"
-  ].join("\n");
-  document.getElementById("invite-preview").textContent = invite;
-  document.getElementById("share-wa").href = "https://wa.me/?text=" + enc(invite);
-  var status = document.getElementById("share-status");
-  document.getElementById("copy-invite").addEventListener("click", function () {
-    function done() { status.textContent = "Copied. Paste it into any chat."; }
-    function fallback() {
-      var area = document.createElement("textarea");
-      area.value = invite;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      try { document.execCommand("copy"); done(); } catch (err) { status.textContent = "Open the preview below and copy the message from there."; }
-      area.remove();
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(invite).then(done, fallback);
-    } else {
-      fallback();
-    }
   });
 
 })();
