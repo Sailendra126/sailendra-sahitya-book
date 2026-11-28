@@ -260,18 +260,19 @@
     border-bottom: 1px solid rgba(122, 28, 36, 0.4);
   }
 
-  /* Spread 1 — Bride */
-  .leaf-bride { min-height: 620px; color: var(--paper); background: linear-gradient(180deg, #5b2a2c, #3d2826); }
-  .leaf-bride > figure { position: absolute; inset: 21cqw 0 0 0; }
-  .leaf-bride > figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-  .leaf-bride::after {
+  /* Spread 1 — Bride & Groom portraits */
+  .leaf-portrait { min-height: 620px; color: var(--paper); background: linear-gradient(180deg, #5b2a2c, #3d2826); }
+  .leaf-portrait > figure { position: absolute; inset: 21cqw 0 0 0; }
+  .leaf-portrait > figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .leaf-groom > figure img { object-position: center 12%; }
+  .leaf-portrait::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(35, 31, 32, 0.38) 0%, rgba(35, 31, 32, 0) 24%, rgba(35, 31, 32, 0) 52%, rgba(35, 31, 32, 0.72) 100%);
     pointer-events: none;
   }
-  .word-bride {
+  .word-portrait {
     position: absolute;
     top: 4px;
     right: 16px;
@@ -286,10 +287,12 @@
     color: #faf3ee;
     text-shadow: 0 2px 18px rgba(35, 31, 32, 0.35);
   }
-  .bride-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 22px 34px; }
-  .bride-foot .script { margin: 0; color: #f6e6df; font-size: 3rem; font-size: 15cqw; }
-  .bride-foot .accent { margin: 0; font-family: var(--hand); font-size: 1.8rem; color: #f2b9c0; line-height: 1; }
-  .bride-foot .elegance {
+  .leaf-groom .word-portrait { right: auto; left: 16px; }
+  .portrait-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 22px 34px; }
+  .leaf-groom .portrait-foot { text-align: right; }
+  .portrait-foot .script { margin: 0; color: #f6e6df; font-size: 3rem; font-size: 15cqw; }
+  .portrait-foot .accent { margin: 0; font-family: var(--hand); font-size: 1.8rem; color: #f2b9c0; line-height: 1; }
+  .portrait-foot .elegance {
     margin: 0;
     font-family: var(--serif);
     font-weight: 500;
@@ -298,46 +301,7 @@
     line-height: 0.95;
     color: #fffaf6;
   }
-  .bride-foot .small { color: #f1e6de; }
-
-  /* Spread 1 — Groom */
-  .leaf-groom { padding-bottom: 34px; }
-  .waves { position: absolute; inset: 0 0 auto auto; width: 70%; color: rgba(122, 28, 36, 0.18); }
-  .groom-frame { position: relative; z-index: 1; margin: 22px 18px 0; height: 340px; height: 82cqw; max-height: 470px; }
-  .groom-frame img { object-position: center 20%; }
-  .groom-frame .doodle { width: 46px; top: 14px; }
-  .groom-frame .h1 { right: 24%; top: 22px; transform: rotate(-12deg); }
-  .groom-frame .h2 { right: 7%; top: 38px; width: 58px; transform: rotate(10deg); }
-  .the-groom { position: relative; z-index: 2; margin: -2.1rem 18px 0; text-align: center; line-height: 0.85; }
-  .the-groom .the {
-    display: block;
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 4.4rem;
-    font-size: 24cqw;
-    letter-spacing: 0.04em;
-    color: var(--crimson-2);
-  }
-  .the-groom .groom {
-    display: block;
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 4.4rem;
-    font-size: 23cqw;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--stone-ink);
-  }
-  .signature { margin: 4px 0 0; text-align: center; font-size: 2.6rem; }
-  .groom-copy { padding: 0 22px; text-align: center; }
-  .event-note {
-    margin: 14px auto 0;
-    max-width: 30rem;
-    padding: 12px 14px;
-    border-top: 1px solid rgba(122, 28, 36, 0.25);
-    border-bottom: 1px solid rgba(122, 28, 36, 0.25);
-  }
-  .event-note p { margin: 2px 0; }
+  .portrait-foot .small { color: #f1e6de; }
 
   /* Spread 2 — Couple */
   .leaf-couple { padding: 0 0 40px; }
@@ -668,11 +632,6 @@
     .cal-collage { grid-template-rows: minmax(90px, 1fr) auto minmax(90px, 1fr); min-height: calc(min(84vh, 780px) - 12px); }
     .cal-card { padding: 10px 14px 12px; }
     .cal-grid { max-width: 320px; }
-    .groom-frame { height: min(46vh, 380px); }
-    .the-groom { margin-top: -1.6rem; }
-    .the-groom .the { font-size: 15cqw; }
-    .the-groom .groom { font-size: 14cqw; }
-    .signature { font-size: 2.3rem; }
     .numerals { font-size: 40cqw; }
     .december-over { margin-top: -9cqw; font-size: 15cqw; }
     .couple-frame { margin-top: -5cqw; height: min(46vh, 380px); }
@@ -774,12 +733,12 @@
 
       <div class="spread-stack" id="spread-stack">
         <div class="spread" data-title="Bride &amp; Groom" id="spread-couple">
-          <article class="leaf leaf-left leaf-bride" id="bride" aria-label="The bride">
+          <article class="leaf leaf-left leaf-portrait leaf-bride" id="bride" aria-label="The bride">
             <figure>
               <img src="images/bride.jpg" data-fallback="photos/bride.jpg" onerror="swapImage(this)" alt="Sahitya" loading="lazy">
             </figure>
-            <h2 class="word-bride">Bride</h2>
-            <div class="bride-foot">
+            <h2 class="word-portrait">Bride</h2>
+            <div class="portrait-foot">
               <p class="script">Sahitya</p>
               <p class="accent">Effortless</p>
               <p class="elegance">Elegance</p>
@@ -788,25 +747,18 @@
             <p class="pageno" style="color:#f1e6de">02</p>
           </article>
 
-          <article class="leaf leaf-right leaf-groom" id="groom" aria-label="The groom">
-            <svg class="waves" aria-hidden="true"><use href="#i-waves"/></svg>
-            <figure class="frame groom-frame" data-label="Sailendra">
+          <article class="leaf leaf-right leaf-portrait leaf-groom" id="groom" aria-label="The groom">
+            <figure>
               <img src="images/groom.jpg" data-fallback="photos/groom.jpg" onerror="swapImage(this)" alt="Sailendra" loading="lazy">
-              <svg class="doodle h1" viewBox="0 0 40 36" aria-hidden="true"><use href="#i-heart"/></svg>
-              <svg class="doodle h2" viewBox="0 0 40 36" aria-hidden="true"><use href="#i-heart"/></svg>
             </figure>
-            <h2 class="the-groom"><span class="the">THE</span><span class="groom">Groom</span></h2>
-            <p class="script signature">Sailendra</p>
-            <div class="groom-copy">
+            <h2 class="word-portrait">Groom</h2>
+            <div class="portrait-foot">
+              <p class="script">Sailendra</p>
+              <p class="accent">Timeless</p>
+              <p class="elegance">Charm</p>
               <p class="small">Son of Guruguri Sailaja and Parmeshwara Reddy</p>
-              <div class="event-note">
-                <p class="kicker">Pelli Koduku · Saturday, 12 December</p>
-                <p>8:00 AM IST · Our home</p>
-                <p class="small">SVRS Brundavanam, Saroornagar, Hyderabad</p>
-              </div>
-              <a class="text-link" href="#events" data-event="pelli-koduku">Directions &amp; calendar</a>
             </div>
-            <p class="pageno">03</p>
+            <p class="pageno" style="color:#f1e6de">03</p>
           </article>
         </div>
 
