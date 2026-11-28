@@ -264,6 +264,7 @@
   .leaf-portrait { min-height: 620px; color: var(--paper); background: linear-gradient(180deg, #5b2a2c, #3d2826); }
   .leaf-portrait > figure { position: absolute; inset: 21cqw 0 0 0; }
   .leaf-portrait > figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .leaf-bride > figure img { object-position: center 18%; }
   .leaf-groom > figure img { object-position: center 12%; }
   .leaf-portrait::after {
     content: "";
@@ -769,7 +770,7 @@
         <div class="spread" data-title="Bride &amp; Groom" id="spread-couple">
           <article class="leaf leaf-left leaf-portrait leaf-bride" id="bride" aria-label="The bride">
             <figure>
-              <img src="images/bride.jpg" data-fallback="photos/bride.jpg" onerror="swapImage(this)" alt="Sahitya" loading="lazy">
+              <img src="images/bride.jpg?v=2" data-fallback="photos/bride.jpg" onerror="swapImage(this)" alt="Sahitya" loading="lazy">
             </figure>
             <h2 class="word-portrait">Bride</h2>
             <div class="portrait-foot">
