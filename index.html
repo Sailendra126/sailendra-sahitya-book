@@ -513,21 +513,8 @@
 
   /* Spread 4 — Calendar */
   .leaf-calendar { display: grid; padding: 6px; }
-  .cal-collage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "m1 m2" "cal cal" "m3 m4";
-    grid-template-rows: 130px auto 130px;
-    gap: 6px;
-  }
-  .cal-collage figure { position: relative; min-height: 0; overflow: hidden; background: var(--stone); }
-  .cal-collage img { position: absolute; inset: 0; }
-  .cal-collage img { width: 100%; height: 100%; object-fit: cover; }
-  .m1 { grid-area: m1; } .m1 img { object-position: center 15%; }
-  .m2 { grid-area: m2; } .m2 img { object-position: center 30%; }
-  .m3 { grid-area: m3; } .m3 img { object-position: center 18%; }
-  .m4 { grid-area: m4; } .m4 img { object-position: center 70%; }
-  .cal-card { grid-area: cal; padding: 16px 14px 18px; background: var(--paper); text-align: center; }
+  .cal-collage { display: grid; align-content: center; }
+  .cal-card { padding: 16px 14px 18px; background: var(--paper); text-align: center; }
   .cal-month { margin: 0; font-size: 3rem; font-size: 15cqw; color: var(--crimson-2); }
   .cal-year {
     margin: -4px 0 8px;
@@ -666,7 +653,7 @@
     .flip-forward .leaf-right { animation: flip-right 0.75s cubic-bezier(0.35, 0.05, 0.2, 1); transform-origin: left center; }
     .flip-back .leaf-left { animation: flip-left 0.75s cubic-bezier(0.35, 0.05, 0.2, 1); transform-origin: right center; }
     .collage, .leaf-always { min-height: min(84vh, 780px); }
-    .cal-collage { grid-template-rows: minmax(90px, 1fr) auto minmax(90px, 1fr); min-height: calc(min(84vh, 780px) - 12px); }
+    .cal-collage { min-height: calc(min(84vh, 780px) - 12px); align-content: center; }
     .cal-card { padding: 10px 14px 12px; }
     .cal-grid { max-width: 320px; }
     .numerals { font-size: 40cqw; }
@@ -843,24 +830,12 @@
         <div class="spread" data-title="December 2026" id="spread-calendar">
           <article class="leaf leaf-left leaf-calendar" id="calendar" aria-label="December 2026 calendar">
             <div class="cal-collage">
-              <figure class="m1" data-label="Haldi">
-                <img src="images/moment-1.jpg" data-fallback="photos/bride.jpg" onerror="swapImage(this)" alt="" loading="lazy">
-              </figure>
-              <figure class="m2" data-label="Sangeeth">
-                <img src="images/moment-2.jpg" data-fallback="photos/couple.jpg" onerror="swapImage(this)" alt="" loading="lazy">
-              </figure>
               <div class="cal-card">
                 <h2 class="script cal-month">December</h2>
                 <p class="cal-year">2026</p>
                 <div class="cal-grid" id="cal-grid"></div>
                 <p class="cal-legend">Tap a marked date. The heart is the muhurtham.</p>
               </div>
-              <figure class="m3" data-label="Pelli Koduku">
-                <img src="images/moment-3.jpg" data-fallback="photos/groom.jpg" onerror="swapImage(this)" alt="" loading="lazy">
-              </figure>
-              <figure class="m4" data-label="Vratham">
-                <img src="images/moment-4.jpg" data-fallback="photos/couple.jpg" onerror="swapImage(this)" alt="" loading="lazy">
-              </figure>
             </div>
             <p class="pageno" style="color:#f1e6de">07</p>
           </article>
