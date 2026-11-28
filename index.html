@@ -287,7 +287,9 @@
     color: #faf3ee;
     text-shadow: 0 2px 18px rgba(35, 31, 32, 0.35);
   }
-  .leaf-groom .word-portrait { right: auto; left: 16px; }
+  .leaf-groom { background: var(--stone); }
+  .leaf-groom::after { background: linear-gradient(180deg, rgba(35, 31, 32, 0) 52%, rgba(35, 31, 32, 0.72) 100%); }
+  .leaf-groom .word-portrait { right: auto; left: 16px; color: var(--crimson-2); text-shadow: none; }
   .portrait-foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 22px 34px; }
   .leaf-groom .portrait-foot { text-align: right; }
   .portrait-foot .script { margin: 0; color: #f6e6df; font-size: 3rem; font-size: 15cqw; }
