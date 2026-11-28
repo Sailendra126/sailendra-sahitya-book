@@ -305,6 +305,23 @@
   }
   .portrait-foot .small { color: #f1e6de; }
 
+  /* The Families */
+  .leaf-kin { display: flex; flex-direction: column; min-height: 0; }
+  .leaf-kin::after { display: none; }
+  .leaf-kin > figure { position: relative; inset: auto; margin-top: 21cqw; aspect-ratio: 4 / 3; }
+  .leaf-kin > figure img { object-position: center 35%; }
+  .leaf-kin .word-portrait { top: 3cqw; font-size: 3.4rem; font-size: 16cqw; }
+  .leaf-kin .portrait-foot {
+    position: static;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 22px 44px;
+  }
+  .leaf-kin .portrait-foot .script { font-size: 2.6rem; font-size: 13cqw; }
+  .leaf-groom.leaf-kin .portrait-foot .script { color: var(--crimson-2); }
+  .leaf-groom.leaf-kin .portrait-foot .small { color: var(--muted); }
   /* Spread 2 — Couple */
   .leaf-couple { padding: 0 0 40px; }
   .numerals {
@@ -772,6 +789,32 @@
           </article>
         </div>
 
+        <div class="spread" data-title="The Families" id="spread-families">
+          <article class="leaf leaf-left leaf-portrait leaf-kin" id="bride-family" aria-label="The bride's family">
+            <figure class="frame" data-label="The Godavarthi family">
+              <img src="images/bride-family.jpg" onerror="swapImage(this)" alt="The Godavarthi family, Sahitya's family" loading="lazy">
+            </figure>
+            <h2 class="word-portrait">Her Family</h2>
+            <div class="portrait-foot">
+              <p class="script">Godavarthi</p>
+              <p class="small">Nagendra Vara Prasad &amp; Veera Venkata Parvathi Padmaja, with family</p>
+            </div>
+            <p class="pageno" style="color:#f1e6de">06</p>
+          </article>
+
+          <article class="leaf leaf-right leaf-portrait leaf-groom leaf-kin" id="groom-family" aria-label="The groom's family">
+            <figure class="frame" data-label="The Guruguri family">
+              <img src="images/groom-family.jpg" onerror="swapImage(this)" alt="The Guruguri family, Sailendra's family" loading="lazy">
+            </figure>
+            <h2 class="word-portrait">His Family</h2>
+            <div class="portrait-foot">
+              <p class="script">Guruguri</p>
+              <p class="small">Sailaja &amp; Parmeshwara Reddy, with family</p>
+            </div>
+            <p class="pageno">07</p>
+          </article>
+        </div>
+
         <div class="spread" data-title="Always Forever · One Journey" id="spread-journey">
           <article class="leaf leaf-left leaf-always" id="always" aria-label="Always, forever">
             <div class="collage">
@@ -789,7 +832,7 @@
             </div>
             <svg class="doodle" viewBox="0 0 40 36" aria-hidden="true"><use href="#i-heart"/></svg>
             <h2 class="sr-only">Always, forever</h2>
-            <p class="pageno" style="color:#f1e6de">06</p>
+            <p class="pageno" style="color:#f1e6de">08</p>
           </article>
 
           <article class="leaf leaf-right leaf-journey" id="journey" aria-label="One journey">
@@ -805,7 +848,7 @@
               <li><span class="hl-date">Mon 14 Dec</span><span class="hl-name">Vratham</span></li>
             </ol>
             <a class="text-link" href="#calendar">Times &amp; places in the calendar</a>
-            <p class="pageno">07</p>
+            <p class="pageno">09</p>
           </article>
         </div>
 
@@ -831,7 +874,7 @@
                 <img src="images/moment-4.jpg" data-fallback="photos/couple.jpg" onerror="swapImage(this)" alt="" loading="lazy">
               </figure>
             </div>
-            <p class="pageno" style="color:#f1e6de">08</p>
+            <p class="pageno" style="color:#f1e6de">10</p>
           </article>
 
           <article class="leaf leaf-right leaf-events" id="events" aria-label="Ceremony times and places">
@@ -841,7 +884,7 @@
             <div class="chips" id="chips" aria-label="Choose a ceremony"></div>
             <div class="event-panel" id="event-panel" aria-live="polite"></div>
             <a class="btn-solid save-all" id="save-all" href="sailendra-sahitya.ics">Add all five to my calendar</a>
-            <p class="pageno">09</p>
+            <p class="pageno">11</p>
           </article>
         </div>
       </div>
