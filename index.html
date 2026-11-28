@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Wedding Issue — Sailendra &amp; Sahitya · Hyderabad, December 2026</title>
-<meta name="description" content="The Wedding Issue: Sailendra and Sahitya, Hyderabad, 6 to 14 December 2026. Ceremonies, calendar, and RSVP.">
+<meta name="description" content="The Wedding Issue: Sailendra and Sahitya, Hyderabad, 6 to 14 December 2026. Ceremonies and calendar.">
 <meta property="og:title" content="The Wedding Issue — Sailendra &amp; Sahitya">
-<meta property="og:description" content="Hyderabad · 6 – 14 December 2026. Turn the pages, add the dates, and reply on WhatsApp.">
+<meta property="og:description" content="Hyderabad · 6 – 14 December 2026. Turn the pages and add the dates.">
 <meta property="og:image" content="https://sailendra126.github.io/sailendra-sahitya-book/photos/couple.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F3EC'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%237A1C24'%3ESS%3C/text%3E%3C/svg%3E">
 <script>
@@ -603,49 +603,13 @@
   .btn:hover { background: rgba(122, 28, 36, 0.06); }
   .save-all { margin-top: 18px; }
 
-  /* RSVP */
-  .rsvp {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    max-width: 1180px;
+  /* Share */
+  .share {
+    max-width: 720px;
     margin: 0 auto;
     padding: 0 16px clamp(32px, 6vw, 64px);
   }
   .card { padding: 26px 22px; background: var(--paper); box-shadow: 0 18px 40px rgba(60, 40, 30, 0.12); container-type: inline-size; }
-  .card .script { margin: 2px 0 0; font-size: 2.2rem; }
-  form { margin-top: 14px; }
-  label, legend { display: block; font-family: var(--display); font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; color: var(--crimson); }
-  fieldset { margin: 16px 0 0; padding: 0; border: 0; }
-  .field { margin-top: 14px; }
-  input[type="text"], input[type="number"], textarea {
-    width: 100%;
-    margin-top: 6px;
-    padding: 10px 12px;
-    border: 1px solid rgba(35, 31, 32, 0.25);
-    border-radius: 0;
-    background: #fffdf9;
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.1rem;
-  }
-  textarea { min-height: 88px; resize: vertical; }
-  .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .options label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    border: 1px solid rgba(35, 31, 32, 0.2);
-    color: var(--ink);
-    font-family: var(--serif);
-    letter-spacing: 0;
-    text-transform: none;
-    font-size: 1.02rem;
-    cursor: pointer;
-  }
-  .options input { accent-color: var(--crimson); }
-  .form-actions { margin-top: 18px; }
   .status { min-height: 1.4em; margin: 10px 0 0; color: var(--crimson); font-style: italic; }
   details { margin-top: 14px; }
   summary { cursor: pointer; color: var(--crimson); }
@@ -681,10 +645,6 @@
   .ask-card p { margin: 10px 0 0; }
   .ask-actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
   .ask-actions button { min-width: 100px; }
-
-  @media (min-width: 720px) {
-    .rsvp { grid-template-columns: 1.3fr 1fr; align-items: start; }
-  }
 
   @media (min-width: 960px) {
     .spread { grid-template-columns: 1fr 1fr; gap: 0; perspective: 2400px; margin-bottom: 28px; }
@@ -781,7 +741,7 @@
         <li><a href="#spreads">Spreads</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#calendar">Calendar</a></li>
-        <li><a href="#rsvp">RSVP</a></li>
+        <li><a href="#share">Share</a></li>
       </ul>
     </nav>
   </header>
@@ -802,7 +762,7 @@
           <li><a href="#spreads">Spreads</a></li>
           <li><a href="#events">Events</a></li>
           <li><a href="#calendar">Calendar</a></li>
-          <li><a href="#rsvp">RSVP &amp; Share</a></li>
+          <li><a href="#share">Share</a></li>
         </ul>
       </div>
     </section>
@@ -964,49 +924,7 @@
       </div>
     </section>
 
-    <section class="rsvp" id="rsvp" aria-label="RSVP and share">
-      <div class="card">
-        <p class="kicker">Kindly reply</p>
-        <h2 class="display-md">RSVP</h2>
-        <p class="script">for Sailendra &amp; Sahitya</p>
-        <form id="rsvp-form">
-          <div class="field">
-            <label for="r-name">Your name</label>
-            <input id="r-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <fieldset>
-            <legend>Will you join us?</legend>
-            <div class="options">
-              <label><input type="radio" name="attending" value="Yes, joyfully" checked> Yes, joyfully</label>
-              <label><input type="radio" name="attending" value="Not sure yet"> Not sure yet</label>
-              <label><input type="radio" name="attending" value="Sorry, I can't make it"> Sorry, I can't make it</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="r-guests">Number of guests, including you</label>
-            <input id="r-guests" name="guests" type="number" min="1" max="20" value="1" inputmode="numeric">
-          </div>
-          <fieldset>
-            <legend>Ceremonies</legend>
-            <div class="options">
-              <label><input type="checkbox" name="ceremony" value="Haldi"> Haldi</label>
-              <label><input type="checkbox" name="ceremony" value="Sangeeth"> Sangeeth</label>
-              <label><input type="checkbox" name="ceremony" value="Pelli Koduku"> Pelli Koduku</label>
-              <label><input type="checkbox" name="ceremony" value="Muhurtham" checked> Muhurtham</label>
-              <label><input type="checkbox" name="ceremony" value="Vratham"> Vratham</label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="r-note">A note for Sailendra &amp; Sahitya</label>
-            <textarea id="r-note" name="note"></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="btn-solid" type="submit">Send my reply on WhatsApp</button>
-          </div>
-          <p class="small">Your reply isn't stored on this page. The button writes it into WhatsApp, so you can send it to the family member who invited you.</p>
-        </form>
-      </div>
-
+    <section class="share" id="share" aria-label="Share the invitation">
       <div class="card">
         <p class="kicker">Share the invitation</p>
         <h2 class="display-md">Pass it on</h2>
@@ -1300,26 +1218,6 @@
     }
   });
 
-  /* RSVP into WhatsApp */
-  document.getElementById("rsvp-form").addEventListener("submit", function (event) {
-    event.preventDefault();
-    var form = event.currentTarget;
-    var name = form.elements.name.value.trim();
-    if (!name) { form.elements.name.focus(); return; }
-    var attending = form.querySelector('input[name="attending"]:checked').value;
-    var guests = Math.max(1, parseInt(form.elements.guests.value, 10) || 1);
-    var ceremonies = Array.prototype.map.call(form.querySelectorAll('input[name="ceremony"]:checked'), function (box) { return box.value; });
-    var note = form.elements.note.value.trim();
-    var lines = [
-      "RSVP — Sailendra & Sahitya",
-      "Name: " + name,
-      "Attending: " + attending,
-      "Guests: " + guests
-    ];
-    if (ceremonies.length) lines.push("Ceremonies: " + ceremonies.join(", "));
-    if (note) lines.push("Note: " + note);
-    window.open("https://wa.me/?text=" + enc(lines.join("\n")), "_blank", "noopener");
-  });
 })();
 </script>
 </body>
