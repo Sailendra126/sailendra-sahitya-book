@@ -494,6 +494,33 @@
   .hl-name { font-size: 1.25rem; }
   .leaf-journey .text-link { margin: 10px 2px 0; color: var(--crimson); }
 
+  @media (max-width: 959px) {
+    .leaf-journey { min-height: 0; }
+    .journey-frame { position: relative; aspect-ratio: 2 / 3; }
+    .journey-frame .journey-fill { display: none; }
+    .journey-frame img { object-fit: cover; object-position: center center; }
+    .glass {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      margin: 12px 12px 28px;
+      padding: 0 12px 8px;
+      background: linear-gradient(180deg, rgba(255, 252, 248, 0.94), rgba(255, 252, 248, 0.86));
+      backdrop-filter: blur(14px) saturate(1.15);
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    }
+    .leaf-journey .pageno { color: var(--stone-ink); }
+    .leaf-journey .one-journey .one { font-size: 2.15rem; color: var(--crimson-2); -webkit-text-stroke: 0; text-shadow: none; }
+    .leaf-journey .one-journey .journey { font-size: 1.65rem; margin: -0.55rem 0 0 18%; }
+    .leaf-journey .highlights { margin-top: 2px; }
+    .leaf-journey .highlights li { padding: 2px 0; grid-template-columns: 4.4rem 1fr; border-top-color: rgba(122, 28, 36, 0.16); }
+    .leaf-journey .highlights li:last-child { border-bottom-color: rgba(122, 28, 36, 0.16); }
+    .leaf-journey .hl-date { font-size: 0.62rem; letter-spacing: 0.1em; }
+    .leaf-journey .hl-name { font-size: 0.98rem; }
+    .leaf-journey .text-link { margin: 4px 2px 0; font-size: 0.68rem; }
+  }
+
   /* Spread 4 — Calendar */
   .leaf-calendar { display: grid; padding: 6px; }
   .cal-collage {
