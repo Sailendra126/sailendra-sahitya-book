@@ -653,9 +653,15 @@
     .flip-forward .leaf-right { animation: flip-right 0.75s cubic-bezier(0.35, 0.05, 0.2, 1); transform-origin: left center; }
     .flip-back .leaf-left { animation: flip-left 0.75s cubic-bezier(0.35, 0.05, 0.2, 1); transform-origin: right center; }
     .collage, .leaf-always { min-height: min(84vh, 780px); }
-    .cal-collage { min-height: calc(min(84vh, 780px) - 12px); align-content: center; }
-    .cal-card { padding: 10px 14px 12px; }
-    .cal-grid { max-width: 320px; }
+    .leaf-calendar,
+    .leaf-events { min-height: 0; }
+    .cal-collage { min-height: 0; align-content: start; }
+    .cal-card { padding: 36px 24px 40px; }
+    .cal-month { font-size: 4.6rem; }
+    .cal-year { margin-bottom: 14px; font-size: 0.95rem; }
+    .cal-grid { max-width: 460px; gap: 6px; }
+    .cal-grid .day, .cal-grid button { font-size: 1.25rem; }
+    .cal-legend { margin-top: 16px; }
     .numerals { font-size: 40cqw; }
     .december-over { margin-top: -9cqw; font-size: 15cqw; }
     .couple-frame { margin-top: 8px; height: min(54vh, 500px); }
