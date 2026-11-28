@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sailendra &amp; Sahitya — A book of invitations</title>
+<meta name="description" content="Turn the pages of the Guruguri family invitation for Sailendra and Sahitya, 6 to 14 December 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237A3032'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='12' fill='%23FAF6EE'%3ESS%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Great Vibes"; src: url("fonts/great-vibes.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+  :root {
+    --ink: #2c221e;
+    --kumkum: #9e2a2b;
+    --gold: #c59b27;
+    --muted: #6a5c54;
+    --paper: #fffdf8;
+    --serif: "Cormorant Garamond", Palatino, Georgia, serif;
+    --script: "Great Vibes", "Snell Roundhand", cursive;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 0%, #f7f1e6, #e7dccb 70%);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+  a { color: var(--kumkum); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .stage {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+  }
+  .book {
+    position: relative;
+    width: min(440px, calc(100vw - 28px));
+    height: min(640px, calc(100dvh - 148px));
+    perspective: 1800px;
+    filter: drop-shadow(18px 22px 28px rgba(60, 32, 20, 0.22));
+  }
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    overflow: auto;
+    padding: 28px 22px 22px 30px;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 39, 0.45);
+    box-shadow: inset 16px 0 18px rgba(90, 50, 24, 0.06);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition: transform 0.65s cubic-bezier(0.4, 0.02, 0.2, 1);
+  }
+  .page.active, .page.leaving { visibility: visible; }
+  .page.active { z-index: 1; }
+  .page.leaving { z-index: 3; transform: rotateY(-158deg); }
+  .page.cover {
+    justify-content: center;
+    text-align: center;
+    color: #faf6ee;
+    background:
+      linear-gradient(90deg, #5c2426 0%, #7a3032 12%, #8a3a3c 50%, #7a3032 100%);
+    border-color: rgba(197, 155, 39, 0.7);
+    box-shadow: inset 18px 0 20px rgba(0, 0, 0, 0.18);
+  }
+  .page[data-tone="haldi"] { background: #fdf8e7; }
+  .page[data-tone="sangeeth"] { background: #f7eef2; }
+  .page[data-tone="pelli"] { background: #fbf3ec; }
+  .page[data-tone="marriage"] { background: #f9f1e4; }
+  .page[data-tone="vratham"] { background: #f3f7f2; }
+
+  .blessing {
+    margin: 0;
+    color: var(--kumkum);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+  .cover .blessing { color: #e7d3a2; }
+  h1, h2 {
+    margin: 8px 0 0;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+  .script {
+    margin: 6px 0 0;
+    font-family: var(--script);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 10vw, 3.5rem);
+    line-height: 1.25;
+    color: var(--kumkum);
+  }
+  .cover .script { color: #faf6ee; font-size: clamp(2.8rem, 11vw, 3.8rem); }
+  .amp { font-family: var(--script); font-style: italic; }
+  .cover .when, .when {
+    margin: 10px 0 0;
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+  .cover .hint { margin: 18px 0 0; color: #eadfce; font-style: italic; }
+  .role { margin: 4px 0 0; color: var(--muted); font-size: 1.02rem; }
+  .weds { margin: 8px 0; color: var(--kumkum); font-style: italic; }
+  .note { margin: 12px 0 0; }
+  .sign { margin: 14px 0 0; color: var(--kumkum); font-style: italic; }
+  .time {
+    margin: 14px 0 0;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    color: var(--kumkum);
+  }
+  .place { margin: 2px 0 0; font-size: 1.35rem; }
+  .address, .vibe { margin: 2px 0 0; color: var(--muted); }
+  .vibe { font-style: italic; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+  .links a {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--kumkum);
+    border-bottom: 1px solid rgba(197, 155, 39, 0.7);
+  }
+  .turn {
+    margin-top: 22px;
+    padding: 11px 18px;
+    border: 1px solid #e7d3a2;
+    background: transparent;
+    color: #faf6ee;
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .count {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .count strong {
+    display: block;
+    font-weight: 500;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .count span {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    color: var(--kumkum);
+  }
+  .ghost {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    color: var(--kumkum);
+  }
+  .fine { margin: 12px 0 0; color: var(--muted); font-size: 0.98rem; }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(440px, calc(100vw - 28px));
+  }
+  .controls button {
+    min-width: 108px;
+    padding: 10px 12px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--kumkum);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .controls button:disabled { opacity: 0.35; cursor: default; }
+  .pager { margin: 0; min-width: 7.5rem; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+  .ask {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 24px 18px;
+    background: rgba(44, 34, 30, 0.42);
+  }
+  .ask[hidden] { display: none; }
+  .ask-card {
+    width: min(420px, 100%);
+    padding: 26px 20px 20px;
+    text-align: center;
+    background: var(--paper);
+    border: 1px solid rgba(197, 155, 39, 0.55);
+  }
+  .ask-card h2 { font-size: 1.8rem; }
+  .ask-actions { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+  .ask-actions button {
+    min-width: 100px;
+    padding: 10px 14px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--kumkum);
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .ask-actions .yes { background: var(--kumkum); color: #faf6ee; border-color: var(--kumkum); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="book" id="book">
+      <article class="page cover active" data-tone="cover">
+        <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
+        <p class="script">Sailendra <span class="amp">&amp;</span> Sahitya</p>
+        <p class="when">6 – 14 December 2026</p>
+        <p class="when">Hyderabad</p>
+        <button class="turn" id="open-book" type="button">Open the book</button>
+        <p class="hint">A private book for family and friends.</p>
+      </article>
+
+      <article class="page" data-tone="invite">
+        <p class="blessing">The invitation</p>
+        <p>With happiness, and with the blessings of our elders, we invite you to the wedding of our children.</p>
+        <h1 class="script">Sailendra</h1>
+        <p class="role">Son of Guruguri Sailaja and Parmeshwara Reddy</p>
+        <p class="weds">weds</p>
+        <p class="script">Sahitya</p>
+        <p class="role">Daughter of Godavarthi Nagendra Vara Prasad and Veera Venkata Parvathi Padmaja</p>
+        <p class="note">Your presence is the blessing we hope for.</p>
+        <p class="sign">Guruguri family, with love from near and dear</p>
+      </article>
+
+      <article class="page" data-tone="haldi">
+        <p class="blessing">Sunday, 6 December</p>
+        <h2>Haldi</h2>
+        <p class="time">9:00 AM · India time</p>
+        <p class="place">K Town Resort</p>
+        <p class="address">Manneguda, ORR Exit 12, Hyderabad</p>
+        <p class="vibe">Yellow or white is the usual dress.</p>
+        <p class="note">Haldi and Sangeeth are two gatherings, at different places. The afternoon between them is free. You are welcome for either, or for both.</p>
+        <div class="links">
+          <a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="haldi.ics" data-name="Haldi">Save this date</a>
+        </div>
+      </article>
+
+      <article class="page" data-tone="sangeeth">
+        <p class="blessing">Sunday, 6 December</p>
+        <h2>Sangeeth</h2>
+        <p class="time">6:00 PM · India time</p>
+        <p class="place">Great Escape</p>
+        <p class="vibe">Bright colours, festive dress.</p>
+        <p class="note">Please arrive a little before 6:00 PM. That is when we begin.</p>
+        <div class="links">
+          <a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="sangeeth.ics" data-name="Sangeeth">Save this date</a>
+        </div>
+      </article>
+
+      <article class="page" data-tone="pelli">
+        <p class="blessing">Saturday, 12 December</p>
+        <h2>Pelli Koduku</h2>
+        <p class="time">8:00 AM · India time</p>
+        <p class="place">Our home</p>
+        <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+        <p class="vibe">Traditional dress.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="pelli-koduku.ics" data-name="Pelli Koduku">Save this date</a>
+        </div>
+      </article>
+
+      <article class="page" data-tone="marriage">
+        <p class="blessing">The marriage</p>
+        <h2>Sunday, 13 December</h2>
+        <p class="time">Muhurtham · 8:37 PM</p>
+        <p class="place">VMR Convention</p>
+        <p class="address">Nagarjuna Sagar Road, near Injapur, Hyderabad</p>
+        <p class="note">Vows, the blessings of both families, and the beginning of their home.</p>
+        <p class="vibe">Traditional silk.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="marriage.ics" data-name="The marriage">Save this date</a>
+        </div>
+      </article>
+
+      <article class="page" data-tone="vratham">
+        <p class="blessing">Monday, 14 December</p>
+        <h2>Vratham</h2>
+        <p class="time">9:00 AM · India time</p>
+        <p class="place">Our home</p>
+        <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+        <p class="vibe">Simple traditional dress.</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a class="one" href="vratham.ics" data-name="Vratham">Save this date</a>
+        </div>
+      </article>
+
+      <article class="page" data-tone="dates">
+        <p class="blessing">Until the muhurtham</p>
+        <h2>13 December, 8:37 PM</h2>
+        <div class="count" aria-label="Time until the wedding">
+          <div><strong id="cd-d">—</strong><span>Days</span></div>
+          <div><strong id="cd-h">—</strong><span>Hours</span></div>
+          <div><strong id="cd-m">—</strong><span>Minutes</span></div>
+          <div><strong id="cd-s">—</strong><span>Seconds</span></div>
+        </div>
+        <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
+        <p class="fine">One tap asks before the dates are added, in India time. Share this page on WhatsApp so guests can read the book and add the dates from the browser.</p>
+      </article>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="prev">Previous</button>
+      <p class="pager" id="pager" aria-live="polite">Cover</p>
+      <button type="button" id="next">Next</button>
+    </div>
+  </div>
+
+  <div class="ask" id="ask" hidden>
+    <div class="ask-card" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+      <p class="blessing">Your calendar</p>
+      <h2 id="ask-title">Add these events?</h2>
+      <p id="ask-copy"></p>
+      <div class="ask-actions">
+        <button type="button" id="ask-no">No</button>
+        <button type="button" class="yes" id="ask-yes">Yes</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var index = 0;
+  var busy = false;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var labels = ["Cover", "Invitation", "Haldi", "Sangeeth", "Pelli Koduku", "Marriage", "Vratham", "Dates"];
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var pager = document.getElementById("pager");
+
+  function paint() {
+    prev.disabled = index === 0;
+    next.disabled = index === pages.length - 1;
+    pager.textContent = labels[index] + " · " + (index + 1) + " of " + pages.length;
+  }
+  function settle(from, to, nextIndex) {
+    pages.forEach(function (page) {
+      page.classList.remove("leaving");
+      page.style.zIndex = "";
+    });
+    from.classList.remove("active");
+    to.classList.add("active");
+    index = nextIndex;
+    busy = false;
+    paint();
+    to.scrollTop = 0;
+  }
+  function go(nextIndex) {
+    if (busy || nextIndex === index || nextIndex < 0 || nextIndex >= pages.length) return;
+    var from = pages[index];
+    var to = pages[nextIndex];
+    var forward = nextIndex > index;
+    if (reduce) {
+      settle(from, to, nextIndex);
+      return;
+    }
+    busy = true;
+    if (forward) {
+      to.classList.add("active");
+      from.classList.add("leaving");
+      window.setTimeout(function () { settle(from, to, nextIndex); }, 680);
+    } else {
+      to.classList.add("active", "leaving");
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { to.classList.remove("leaving"); });
+      });
+      window.setTimeout(function () { settle(from, to, nextIndex); }, 680);
+    }
+  }
+  next.addEventListener("click", function () { go(index + 1); });
+  prev.addEventListener("click", function () { go(index - 1); });
+  document.getElementById("open-book").addEventListener("click", function () { go(1); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowRight") go(index + 1);
+    if (event.key === "ArrowLeft") go(index - 1);
+  });
+  var startX = 0;
+  var book = document.getElementById("book");
+  book.addEventListener("touchstart", function (event) {
+    startX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  book.addEventListener("touchend", function (event) {
+    var delta = event.changedTouches[0].clientX - startX;
+    if (Math.abs(delta) < 40) return;
+    go(delta < 0 ? index + 1 : index - 1);
+  });
+  paint();
+
+  var ask = document.getElementById("ask");
+  var askCopy = document.getElementById("ask-copy");
+  var pending = "";
+  function showAsk(url, message) {
+    pending = url;
+    askCopy.textContent = message;
+    ask.hidden = false;
+    document.getElementById("ask-yes").focus();
+  }
+  function closeAsk() { ask.hidden = true; pending = ""; }
+  document.getElementById("ask-no").addEventListener("click", closeAsk);
+  ask.addEventListener("click", function (event) { if (event.target === ask) closeAsk(); });
+  document.getElementById("ask-yes").addEventListener("click", function () {
+    if (pending) window.location.assign(pending);
+  });
+  document.getElementById("save-all").addEventListener("click", function (event) {
+    event.preventDefault();
+    showAsk(event.currentTarget.getAttribute("href"), "Haldi, Sangeeth, Pelli Koduku, the marriage, and Vratham are here, in India time, with a reminder for each. Would you like to add them to your calendar?");
+  });
+  document.querySelectorAll("a.one").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var name = link.getAttribute("data-name") || "This ceremony";
+      showAsk(link.getAttribute("href"), name + " is ready, in India time, with a reminder. Would you like to add it to your calendar?");
+    });
+  });
+
+  var wedding = new Date("2026-12-13T20:37:00+05:30");
+  function tick() {
+    var diff = wedding - new Date();
+    var ids = ["cd-d", "cd-h", "cd-m", "cd-s"];
+    var parts = diff <= 0 ? [0, 0, 0, 0] : [
+      Math.floor(diff / 86400000),
+      Math.floor((diff % 86400000) / 3600000),
+      Math.floor((diff % 3600000) / 60000),
+      Math.floor((diff % 60000) / 1000)
+    ];
+    parts.forEach(function (value, i) {
+      document.getElementById(ids[i]).textContent = String(value).padStart(2, "0");
+    });
+  }
+  tick();
+  window.setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

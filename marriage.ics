@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sailendra and Sahitya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sailendra and Sahitya
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+X-LIC-LOCATION:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:marriage-sailendra-sahitya-2026@wedding
+DTSTAMP:20261128T070000Z
+DTSTART;TZID=Asia/Kolkata:20261213T203700
+DTEND;TZID=Asia/Kolkata:20261213T233000
+SUMMARY:Marriage — Sailendra & Sahitya
+LOCATION:VMR Convention\, Nagarjuna Sagar Road\, near Injapur\, Hyderabad
+URL:https://www.google.com/maps/search/?api=1&query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad
+DESCRIPTION:Marriage of Sailendra and Sahitya. Muhurtham Sunday 13 December 2026 at 8:37 PM\, VMR Convention\, Nagarjuna Sagar Road\, near Injapur\, Hyderabad. Times are India Standard Time (IST\, UTC+5:30).
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Marriage — Sailendra & Sahitya is tomorrow
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Marriage — Sailendra & Sahitya begins in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
