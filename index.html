@@ -1098,7 +1098,7 @@
     list.forEach(function (e) {
       var card = el("article", "ev");
       card.appendChild(el("p", "kicker", e.day));
-      card.appendChild(el("h3", "", e.name));
+      card.appendChild(el("h3", "", e.id === "marriage" ? "Marriage" : e.name));
       card.appendChild(el("p", "ev-time", (e.id === "marriage" ? "Muhurtham " : "Begins ") + e.time + " IST"));
       card.appendChild(el("p", "ev-venue", e.venue));
       card.appendChild(el("p", "small", e.address));
