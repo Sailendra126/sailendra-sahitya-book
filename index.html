@@ -57,8 +57,8 @@
     display: flex;
     flex-direction: column;
     visibility: hidden;
-    overflow: auto;
-    padding: 28px 22px 22px 30px;
+    overflow: hidden;
+    padding: 0;
     background: var(--paper);
     border: 1px solid rgba(197, 155, 39, 0.45);
     box-shadow: inset 16px 0 18px rgba(90, 50, 24, 0.06);
@@ -69,15 +69,47 @@
   .page.active, .page.leaving { visibility: visible; }
   .page.active { z-index: 1; }
   .page.leaving { z-index: 3; transform: rotateY(-158deg); }
-  .page.cover {
-    justify-content: center;
-    text-align: center;
-    color: #faf6ee;
-    background:
-      linear-gradient(90deg, #5c2426 0%, #7a3032 12%, #8a3a3c 50%, #7a3032 100%);
-    border-color: rgba(197, 155, 39, 0.7);
-    box-shadow: inset 18px 0 20px rgba(0, 0, 0, 0.18);
+  .page.cover { background: #faf6ee; }
+  .feature, .duo { flex: 1 1 auto; min-height: 0; margin: 0; }
+  .feature { position: relative; }
+  .feature img, .duo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .duo figure, .feature { height: 100%; }
+  .duo figure { position: relative; margin: 0; min-height: 0; overflow: hidden; }
+  .feature::after, .duo figure::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 52px;
+    background: linear-gradient(transparent, rgba(44, 34, 30, 0.38));
+    pointer-events: none;
+  }
+  .feature figcaption, .duo figcaption {
+    z-index: 1;
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    margin: 0;
+    color: #fffdf8;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    text-shadow: 0 1px 8px rgba(44, 34, 30, 0.45);
+  }
+  .copy, .cover-band {
+    flex: 0 0 auto;
+    padding: 12px 16px 14px 24px;
+  }
+  .cover-band { text-align: center; padding-bottom: 16px; }
+  .crop-high { object-position: center 18%; }
+  .crop-mid { object-position: center 42%; }
   .page[data-tone="haldi"] { background: #fdf8e7; }
   .page[data-tone="sangeeth"] { background: #f7eef2; }
   .page[data-tone="pelli"] { background: #fbf3ec; }
@@ -91,7 +123,6 @@
     text-transform: uppercase;
     font-size: 0.72rem;
   }
-  .cover .blessing { color: #e7d3a2; }
   h1, h2 {
     margin: 8px 0 0;
     font-weight: 500;
@@ -105,29 +136,29 @@
     line-height: 1.25;
     color: var(--kumkum);
   }
-  .cover .script { color: #faf6ee; font-size: clamp(2.8rem, 11vw, 3.8rem); }
+  .cover .script { font-size: clamp(2.1rem, 8vw, 2.7rem); margin-top: 2px; }
   .amp { font-family: var(--script); font-style: italic; }
-  .cover .when, .when {
-    margin: 10px 0 0;
+  .when {
+    margin: 4px 0 0;
     font-style: italic;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
   }
-  .cover .hint { margin: 18px 0 0; color: #eadfce; font-style: italic; }
   .role { margin: 4px 0 0; color: var(--muted); font-size: 1.02rem; }
   .weds { margin: 8px 0; color: var(--kumkum); font-style: italic; }
   .note { margin: 12px 0 0; }
   .sign { margin: 14px 0 0; color: var(--kumkum); font-style: italic; }
   .time {
-    margin: 14px 0 0;
+    margin: 4px 0 0;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 0.74rem;
     color: var(--kumkum);
   }
-  .place { margin: 2px 0 0; font-size: 1.35rem; }
+  .place { margin: 2px 0 0; font-size: 1.15rem; }
+  h2 { font-size: 1.7rem; }
   .address, .vibe { margin: 2px 0 0; color: var(--muted); }
   .vibe { font-style: italic; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
   .links a {
     font-size: 0.74rem;
     letter-spacing: 0.14em;
@@ -137,11 +168,11 @@
     border-bottom: 1px solid rgba(197, 155, 39, 0.7);
   }
   .turn {
-    margin-top: 22px;
+    margin-top: 8px;
     padding: 11px 18px;
-    border: 1px solid #e7d3a2;
+    border: 1px solid var(--gold);
     background: transparent;
-    color: #faf6ee;
+    color: var(--kumkum);
     font-family: var(--serif);
     font-size: 0.92rem;
     letter-spacing: 0.16em;
@@ -152,7 +183,7 @@
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 8px;
   }
   .count strong {
     display: block;
@@ -169,7 +200,7 @@
   }
   .ghost {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: 8px;
     padding: 10px 14px;
     border: 1px solid var(--gold);
     text-decoration: none;
@@ -244,104 +275,147 @@
   <div class="stage">
     <div class="book" id="book">
       <article class="page cover active" data-tone="cover">
-        <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
-        <p class="script">Sailendra <span class="amp">&amp;</span> Sahitya</p>
-        <p class="when">6 – 14 December 2026</p>
-        <p class="when">Hyderabad</p>
-        <button class="turn" id="open-book" type="button">Open the book</button>
-        <p class="hint">A private book for family and friends.</p>
-      </article>
-
-      <article class="page" data-tone="invite">
-        <p class="blessing">The invitation</p>
-        <p>With happiness, and with the blessings of our elders, we invite you to the wedding of our children.</p>
-        <h1 class="script">Sailendra</h1>
-        <p class="role">Son of Guruguri Sailaja and Parmeshwara Reddy</p>
-        <p class="weds">weds</p>
-        <p class="script">Sahitya</p>
-        <p class="role">Daughter of Godavarthi Nagendra Vara Prasad and Veera Venkata Parvathi Padmaja</p>
-        <p class="note">Your presence is the blessing we hope for.</p>
-        <p class="sign">Guruguri family, with love from near and dear</p>
+        <div class="duo">
+          <figure>
+            <img src="photos/groom.jpg" alt="Sailendra">
+            <figcaption>Sailendra</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/bride.jpg" alt="Sahitya">
+            <figcaption>Sahitya</figcaption>
+          </figure>
+        </div>
+        <div class="cover-band">
+          <p class="blessing">॥ Shri Ganeshaya Namah ॥</p>
+          <h1 class="script">Sailendra <span class="amp">&amp;</span> Sahitya</h1>
+          <p class="when">Hyderabad · 6 – 14 December 2026</p>
+          <button class="turn" id="open-book" type="button">Open the book</button>
+        </div>
       </article>
 
       <article class="page" data-tone="haldi">
-        <p class="blessing">Sunday, 6 December</p>
-        <h2>Haldi</h2>
-        <p class="time">9:00 AM · India time</p>
-        <p class="place">K Town Resort</p>
-        <p class="address">Manneguda, ORR Exit 12, Hyderabad</p>
-        <p class="vibe">Yellow or white is the usual dress.</p>
-        <p class="note">Haldi and Sangeeth are two gatherings, at different places. The afternoon between them is free. You are welcome for either, or for both.</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a>
-          <a class="one" href="haldi.ics" data-name="Haldi">Save this date</a>
+        <figure class="feature">
+          <img class="crop-high" src="photos/groom.jpg" alt="Sailendra">
+          <figcaption>Sailendra</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="blessing">Sunday, 6 December</p>
+          <h2>Haldi</h2>
+          <p class="time">9:00 AM · India time</p>
+          <p class="place">K Town Resort</p>
+          <p class="address">Manneguda, ORR Exit 12, Hyderabad</p>
+          <p class="vibe">Yellow or white is the usual dress.</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/wKBjMg7XWFa4P1Pr8" target="_blank" rel="noopener noreferrer">Directions</a>
+            <a class="one" href="haldi.ics" data-name="Haldi">Save this date</a>
+          </div>
         </div>
       </article>
 
       <article class="page" data-tone="sangeeth">
-        <p class="blessing">Sunday, 6 December</p>
-        <h2>Sangeeth</h2>
-        <p class="time">6:00 PM · India time</p>
-        <p class="place">Great Escape</p>
-        <p class="vibe">Bright colours, festive dress.</p>
-        <p class="note">Please arrive a little before 6:00 PM. That is when we begin.</p>
-        <div class="links">
-          <a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a>
-          <a class="one" href="sangeeth.ics" data-name="Sangeeth">Save this date</a>
+        <figure class="feature">
+          <img class="crop-mid" src="photos/bride.jpg" alt="Sahitya">
+          <figcaption>Sahitya</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="blessing">Sunday, 6 December</p>
+          <h2>Sangeeth</h2>
+          <p class="time">6:00 PM · India time</p>
+          <p class="place">Great Escape</p>
+          <p class="vibe">Bright colours, festive dress. The afternoon before this is free.</p>
+          <div class="links">
+            <a href="https://maps.app.goo.gl/pGZufkUiypkcYH7Q9" target="_blank" rel="noopener noreferrer">Directions</a>
+            <a class="one" href="sangeeth.ics" data-name="Sangeeth">Save this date</a>
+          </div>
         </div>
       </article>
 
       <article class="page" data-tone="pelli">
-        <p class="blessing">Saturday, 12 December</p>
-        <h2>Pelli Koduku</h2>
-        <p class="time">8:00 AM · India time</p>
-        <p class="place">Our home</p>
-        <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
-        <p class="vibe">Traditional dress.</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-          <a class="one" href="pelli-koduku.ics" data-name="Pelli Koduku">Save this date</a>
+        <figure class="feature">
+          <img class="crop-mid" src="photos/groom.jpg" alt="Sailendra">
+          <figcaption>Sailendra</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="blessing">Saturday, 12 December</p>
+          <h2>Pelli Koduku</h2>
+          <p class="time">8:00 AM · India time</p>
+          <p class="place">Our home</p>
+          <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+          <p class="vibe">Traditional dress.</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+            <a class="one" href="pelli-koduku.ics" data-name="Pelli Koduku">Save this date</a>
+          </div>
         </div>
       </article>
 
       <article class="page" data-tone="marriage">
-        <p class="blessing">The marriage</p>
-        <h2>Sunday, 13 December</h2>
-        <p class="time">Muhurtham · 8:37 PM</p>
-        <p class="place">VMR Convention</p>
-        <p class="address">Nagarjuna Sagar Road, near Injapur, Hyderabad</p>
-        <p class="note">Vows, the blessings of both families, and the beginning of their home.</p>
-        <p class="vibe">Traditional silk.</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-          <a class="one" href="marriage.ics" data-name="The marriage">Save this date</a>
+        <div class="duo">
+          <figure>
+            <img src="photos/groom.jpg" alt="Sailendra">
+            <figcaption>Sailendra</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/bride.jpg" alt="Sahitya">
+            <figcaption>Sahitya</figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="blessing">The marriage</p>
+          <h2>Sunday, 13 December</h2>
+          <p class="time">Muhurtham · 8:37 PM</p>
+          <p class="place">VMR Convention</p>
+          <p class="address">Nagarjuna Sagar Road, near Injapur, Hyderabad</p>
+          <p class="vibe">Traditional silk.</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=VMR+Convention+Hall,+Nagarjuna+Sagar+Road,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+            <a class="one" href="marriage.ics" data-name="The marriage">Save this date</a>
+          </div>
         </div>
       </article>
 
       <article class="page" data-tone="vratham">
-        <p class="blessing">Monday, 14 December</p>
-        <h2>Vratham</h2>
-        <p class="time">9:00 AM · India time</p>
-        <p class="place">Our home</p>
-        <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
-        <p class="vibe">Simple traditional dress.</p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
-          <a class="one" href="vratham.ics" data-name="Vratham">Save this date</a>
+        <figure class="feature">
+          <img class="crop-high" src="photos/bride.jpg" alt="Sahitya">
+          <figcaption>Sahitya</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="blessing">Monday, 14 December</p>
+          <h2>Vratham</h2>
+          <p class="time">9:00 AM · India time</p>
+          <p class="place">Our home</p>
+          <p class="address">SVRS Brundavanam, Saroornagar, Hyderabad</p>
+          <p class="vibe">Simple traditional dress.</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=SVRS+Brundavanam,+Saroornagar,+Hyderabad" target="_blank" rel="noopener noreferrer">Directions</a>
+            <a class="one" href="vratham.ics" data-name="Vratham">Save this date</a>
+          </div>
         </div>
       </article>
 
       <article class="page" data-tone="dates">
-        <p class="blessing">Until the muhurtham</p>
-        <h2>13 December, 8:37 PM</h2>
-        <div class="count" aria-label="Time until the wedding">
-          <div><strong id="cd-d">—</strong><span>Days</span></div>
-          <div><strong id="cd-h">—</strong><span>Hours</span></div>
-          <div><strong id="cd-m">—</strong><span>Minutes</span></div>
-          <div><strong id="cd-s">—</strong><span>Seconds</span></div>
+        <div class="duo">
+          <figure>
+            <img class="crop-high" src="photos/groom.jpg" alt="Sailendra">
+            <figcaption>Sailendra</figcaption>
+          </figure>
+          <figure>
+            <img class="crop-high" src="photos/bride.jpg" alt="Sahitya">
+            <figcaption>Sahitya</figcaption>
+          </figure>
         </div>
-        <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
-        <p class="fine">One tap asks before the dates are added, in India time. Share this page on WhatsApp so guests can read the book and add the dates from the browser.</p>
+        <div class="copy">
+          <p class="blessing">Until the muhurtham</p>
+          <h2>13 December, 8:37 PM</h2>
+          <div class="count" aria-label="Time until the wedding">
+            <div><strong id="cd-d">—</strong><span>Days</span></div>
+            <div><strong id="cd-h">—</strong><span>Hours</span></div>
+            <div><strong id="cd-m">—</strong><span>Minutes</span></div>
+            <div><strong id="cd-s">—</strong><span>Seconds</span></div>
+          </div>
+          <a class="ghost" id="save-all" href="sailendra-sahitya.ics">Save all the dates</a>
+          <p class="fine">Share this page. Guests can turn the pages and add the dates from the browser, in India time.</p>
+        </div>
       </article>
     </div>
 
@@ -370,7 +444,7 @@
   var index = 0;
   var busy = false;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var labels = ["Cover", "Invitation", "Haldi", "Sangeeth", "Pelli Koduku", "Marriage", "Vratham", "Dates"];
+  var labels = ["Cover", "Haldi", "Sangeeth", "Pelli Koduku", "Marriage", "Vratham", "Dates"];
   var prev = document.getElementById("prev");
   var next = document.getElementById("next");
   var pager = document.getElementById("pager");
