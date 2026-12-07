@@ -834,7 +834,7 @@
                 <h2 class="script cal-month">December</h2>
                 <p class="cal-year">2026</p>
                 <div class="cal-grid" id="cal-grid"></div>
-                <p class="cal-legend">Tap a marked date. The heart is the muhurtham.</p>
+                <p class="cal-legend">The heart is the muhurtham.</p>
               </div>
             </div>
             <p class="pageno" style="color:#f1e6de">07</p>
@@ -986,7 +986,7 @@
   var weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   for (var d = 1; d <= 31; d++) {
     var onDay = EVENTS.filter(function (e) { return e.date === d; });
-    if (!onDay.length) {
+    if (d !== 13) {
       grid.appendChild(el("span", "day", String(d)));
       continue;
     }
